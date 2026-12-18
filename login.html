@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentLink ZW | Sign In or Create Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="auth-shell">
+    <section class="auth-visual">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&auto=format&fit=crop" alt="Modern Zimbabwe residence" />
+      <div class="auth-visual-overlay"></div>
+
+      <div class="auth-visual-inner" style="display:flex;justify-content:space-between;align-items:center">
+        <a class="brand" href="index.html" style="color:#fff">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.1a1.1 1.1 0 0 1-1.1 1.1h-5.2v-6.2H9.3V21H4.1A1.1 1.1 0 0 1 3 19.9z"/></svg></span>
+          <span>rentlink<span style="color:#6ee7b7">.zw</span></span>
+        </a>
+        <a class="btn-sm" href="index.html" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25);text-decoration:none">← Back to Home</a>
+      </div>
+
+      <div class="auth-quote">
+        <span class="pill green" style="margin-bottom:10px">Direct Rental Ecosystem</span>
+        <h2>Find. Verify. Connect. Rent.</h2>
+        <p>
+          Whether you are searching for a verified home with reliable borehole &amp; solar utilities or managing a residential &amp; commercial portfolio, your dedicated portal starts here.
+        </p>
+        <div style="display:flex;gap:16px;font-size:11.5px;color:#cde7da">
+          <span>✓ $0 Viewing Fees</span>
+          <span>✓ 0% Broker Commission</span>
+          <span>✓ Direct Communication</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-switch" role="tablist">
+          <button id="tabSignIn" class="active" type="button">Sign In</button>
+          <button id="tabRegister" type="button">Create Account</button>
+        </div>
+
+        <div id="authError" class="banner danger hidden"></div>
+
+        <!-- SIGN IN PANEL -->
+        <div id="panelSignIn">
+          <h2 style="margin:0 0 4px;font:800 22px Manrope,sans-serif">Welcome back</h2>
+          <p style="margin:0 0 18px;font-size:12px;color:var(--muted)">Enter your account credentials to open your portal.</p>
+
+          <form id="loginForm">
+            <div class="field">
+              <label for="loginEmail">Email Address</label>
+              <input id="loginEmail" type="email" placeholder="you@example.co.zw" required />
+            </div>
+            <div class="field">
+              <label for="loginPass">Password</label>
+              <input id="loginPass" type="password" placeholder="Enter your password" required />
+            </div>
+            <button class="btn btn-emerald" type="submit" style="width:100%;margin-top:6px;padding:12px">Sign In →</button>
+          </form>
+
+          <p style="text-align:center;font-size:11.5px;color:var(--muted);margin:16px 0 0">
+            New to RentLink ZW? <a href="#" id="goToRegisterLink" style="color:var(--green);font-weight:700;text-decoration:none">Create a Tenant or Landlord account</a>
+          </p>
+        </div>
+
+        <!-- CREATE ACCOUNT PANEL (Tenant or Landlord only) -->
+        <div id="panelRegister" class="hidden">
+          <h2 style="margin:0 0 4px;font:800 22px Manrope,sans-serif">Create your account</h2>
+          <p style="margin:0 0 14px;font-size:12px;color:var(--muted)">Choose how you will use RentLink ZW. You will go straight to your portal after signing up.</p>
+
+          <div class="role-picker" role="radiogroup" aria-label="Account type">
+            <button type="button" class="role-card active" data-acc-type="tenant">
+              <strong>I'm a Tenant</strong>
+              <small>Find verified homes &amp; book $0 viewings</small>
+            </button>
+            <button type="button" class="role-card" data-acc-type="landlord">
+              <strong>I'm a Landlord</strong>
+              <small>List properties &amp; connect directly</small>
+            </button>
+          </div>
+
+          <form id="registerForm" class="form-grid">
+            <div class="field"><label for="regName">Full Name</label><input id="regName" placeholder="e.g. Chipo Mlambo" required /></div>
+            <div class="field"><label for="regPhone">Phone Number</label><input id="regPhone" placeholder="+263 77 ..." required /></div>
+            <div class="field full"><label for="regEmail">Email Address</label><input id="regEmail" type="email" placeholder="you@example.co.zw" required /></div>
+            <div class="field full"><label for="regPass">Password</label><input id="regPass" type="password" minlength="6" placeholder="Minimum 6 characters" required /></div>
+
+            <div class="field hidden" id="landlordBizWrap">
+              <label for="regBiz">Business / Portfolio Name</label>
+              <input id="regBiz" placeholder="e.g. Mlambo Properties" />
+            </div>
+            <div class="field hidden" id="landlordTypeWrap">
+              <label for="regCap">Account Capacity</label>
+              <select id="regCap">
+                <option>Property Owner</option>
+                <option>Institutional Landlord</option>
+                <option>Authorised Agent</option>
+              </select>
+            </div>
+
+            <div class="field full" style="margin-top:4px">
+              <button class="btn btn-emerald" id="regSubmitBtn" type="submit" style="width:100%;padding:12px">Create Tenant Account →</button>
+            </div>
+          </form>
+
+          <p style="text-align:center;font-size:11.5px;color:var(--muted);margin:12px 0 0">
+            Already have an account? <a href="#" id="goToSignInLink" style="color:var(--green);font-weight:700;text-decoration:none">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

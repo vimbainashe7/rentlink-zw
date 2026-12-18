@@ -1,0 +1,30 @@
+# RentLink ZW — Apache / cPanel Security & API Routing
+
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Block direct web access to sensitive files and directories
+<FilesMatch "^\.env|composer\.(json|lock)|\.sql$|\.sqlite$|\.log$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Block direct web access to private storage and database scripts
+  RewriteRule ^storage/uploads/private_docs/ - [F,L]
+  RewriteRule ^storage/data/ - [F,L]
+  RewriteRule ^database/ - [F,L]
+  RewriteRule ^tests/ - [F,L]
+
+  # Route all /api/* requests through api/index.php
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+</IfModule>

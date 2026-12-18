@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RentLink ZW — Direct Landlord-Tenant Rental Ecosystem for Zimbabwe. Zero viewing fees, zero middleman commissions." />
+  <title>RentLink ZW | Find. Verify. Connect. Rent.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="pub-header">
+    <nav class="pub-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.1a1.1 1.1 0 0 1-1.1 1.1h-5.2v-6.2H9.3V21H4.1A1.1 1.1 0 0 1 3 19.9z"/></svg></span>
+        <span>rentlink<span class="brand-accent">.zw</span></span>
+      </a>
+      <div class="pub-links">
+        <a href="#properties">Properties</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#mashonaland">Mashonaland Pilot</a>
+      </div>
+      <div class="pub-actions" id="pubNavActions">
+        <a class="btn" href="login.html">Sign In</a>
+        <a class="btn btn-primary" href="login.html?mode=register">Get Started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pub-wrap">
+    <div id="pubAlertBanner" class="banner warn hidden"></div>
+
+    <section class="hero-showcase">
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&auto=format&fit=crop" alt="Modern Zimbabwe home" />
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <div>
+          <span class="hero-eyebrow">✦ ZBIF 2027 · Mashonaland Holdings Direct Rental Portal</span>
+          <h1>Discover verified homes <span>without middlemen.</span></h1>
+          <p>
+            Inspect verified photos, borehole &amp; solar readiness, and full move-in costs before you travel. Connect directly with landlords at $0 viewing fees and 0% broker commission.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-emerald" href="login.html">Sign In to Your Portal →</a>
+            <a class="btn" href="login.html?mode=register" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.28)">Create Tenant / Landlord Account</a>
+          </div>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="hero-metric-card">
+            <strong>$0</strong>
+            <span>Viewing fees on every listing</span>
+          </div>
+          <div class="hero-metric-card">
+            <strong>0%</strong>
+            <span>Agent commission markup</span>
+          </div>
+          <div class="hero-metric-card">
+            <strong>100%</strong>
+            <span>Pre-viewing utility checks</span>
+          </div>
+          <div class="hero-metric-card">
+            <strong>Direct</strong>
+            <span>Landlord &amp; MH leasing chat</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="floating-search" id="properties">
+        <div class="search-tabs">
+          <button class="search-tab active" data-tab="all" type="button">All Rentals</button>
+          <button class="search-tab" data-tab="verified" type="button">Verified Direct</button>
+          <button class="search-tab" data-tab="mh" type="button">Mashonaland Holdings</button>
+          <button class="search-tab" data-tab="commercial" type="button">Commercial</button>
+        </div>
+
+        <div class="ai-search-row">
+          <span class="ai-badge">✦ AI Search</span>
+          <input id="pubAiInput" type="text" placeholder="Ask in plain English, e.g. '2 bed in Avondale under $450 with borehole'" />
+          <button class="btn-sm dark" id="pubAiBtn" type="button">Match with AI</button>
+        </div>
+
+        <div class="search-controls">
+          <div class="control-box"><small>LOCATION / SUBURB</small><input id="pubLoc" value="Harare" /></div>
+          <div class="control-box"><small>PROPERTY TYPE</small><select id="pubType"><option value="all">Any type</option><option>Apartment</option><option>House</option><option>Townhouse</option><option>Commercial</option></select></div>
+          <div class="control-box"><small>PRICE RANGE</small><select id="pubPrice"><option value="all">Any price</option><option value="0-400">$0 – $400</option><option value="401-700">$401 – $700</option><option value="701-2000">$701+</option></select></div>
+          <div class="control-box"><small>BEDROOMS</small><select id="pubBeds"><option value="all">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></div>
+          <button class="btn btn-primary" id="pubSearchBtn" type="button" style="height:48px;border-radius:11px">Search Homes</button>
+        </div>
+        <div id="pubAiBanner" class="banner hidden" style="margin:12px 0 0"></div>
+      </div>
+    </section>
+
+    <div class="content-layout">
+      <section>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+          <div>
+            <h2 style="margin:0;font:800 20px Manrope,sans-serif">Explore Harare Rentals <span id="pubCount" class="pill green">0</span></h2>
+            <small style="color:var(--muted)">Click any property to inspect full utility status &amp; move-in costs.</small>
+          </div>
+          <a class="btn-sm dark" href="login.html" style="text-decoration:none">Sign in to message landlords ↗</a>
+        </div>
+        <div class="property-grid" id="pubGrid"></div>
+        <div class="empty-state hidden" id="pubEmpty"><h3>No matching properties</h3><button class="btn btn-primary" id="pubResetFilters" type="button">Reset filters</button></div>
+      </section>
+
+      <aside class="map-panel">
+        <div class="map-heading">
+          <div><strong>Harare Interactive Map</strong><small>Live suburb availability &amp; transparent pricing</small></div>
+        </div>
+        <div id="propertyMap"></div>
+      </aside>
+    </div>
+
+    <section class="card" id="how-it-works" style="margin-top:30px">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> WHY RENTLINK ZW</div>
+      <h3 style="font-size:20px;margin:6px 0 14px">Built to eliminate the $20–$100 viewing fee problem</h3>
+      <div class="stats-grid" style="margin:0">
+        <div class="mini-box"><h4>1. Inspect Before Travelling</h4><p style="margin:0;color:var(--muted)">Multi-photo galleries, virtual tour links, borehole water &amp; solar backup details upfront.</p></div>
+        <div class="mini-box"><h4>2. Verify Ownership</h4><p style="margin:0;color:var(--muted)">Verified Direct and Mashonaland Holdings badges distinguish genuine owners from middlemen.</p></div>
+        <div class="mini-box"><h4>3. Direct Communication</h4><p style="margin:0;color:var(--muted)">Message property owners directly and book free viewing slots—never pay viewing fees.</p></div>
+        <div class="mini-box" id="mashonaland"><h4>4. Role-Separated Portals</h4><p style="margin:0;color:var(--muted)">Dedicated Tenant and Landlord workspaces after login, tailored to each user’s permissions.</p></div>
+      </div>
+    </section>
+
+    <section class="card" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,#111916,#193529);color:#fff;border:0">
+      <div>
+        <h3 style="color:#fff;font-size:20px;margin:0 0 6px">Ready to rent directly or list your property?</h3>
+        <p style="margin:0;color:rgba(255,255,255,.78);font-size:13px">Sign in or create a Tenant or Landlord account to open your dedicated portal.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-emerald" href="login.html">Go to Login Page →</a>
+        <a class="btn" href="login.html?mode=register" style="background:#fff;color:var(--ink)">Create Account</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 RentLink ZW · ZBIF 2027 Challenge Ref ZB-34</span>
+      <span>Mashonaland Holdings Limited Pilot</span>
+      <a href="#" id="pubResetDemo">Reset Demo Data</a>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="pubModal">
+    <div class="modal">
+      <button class="modal-close" id="pubModalClose" type="button">×</button>
+      <div id="pubModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/public.js"></script>
+</body>
+</html>

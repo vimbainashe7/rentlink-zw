@@ -1,0 +1,19 @@
+# Environment & secrets
+.env
+
+# Local database files & logs
+storage/data/*.sqlite
+storage/data/*.sqlite-*
+*.log
+
+# Uploaded user media & private verification documents (preserve .htaccess guards)
+storage/uploads/private_docs/*
+!storage/uploads/private_docs/.htaccess
+storage/uploads/properties/*
+!storage/uploads/properties/.gitkeep
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentLink ZW | Landlord Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="theme-landlord">
+  <div id="accessGuard"></div>
+  <div class="app-shell hidden" id="portalShell">
+    <header class="landlord-header-wrap">
+      <div class="landlord-topbar">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.1a1.1 1.1 0 0 1-1.1 1.1h-5.2v-6.2H9.3V21H4.1A1.1 1.1 0 0 1 3 19.9z"/></svg></span>
+          <span>rentlink<span class="brand-accent">.zw</span></span>
+        </a>
+
+        <nav class="landlord-nav-pills" aria-label="Landlord navigation">
+          <button class="nav-item active" data-sec="dashboard" type="button"><span>Dashboard</span></button>
+          <button class="nav-item" data-sec="properties" type="button"><span>Properties</span><span class="nav-count" id="cntProps">0</span></button>
+          <button class="nav-item" data-sec="add" type="button"><span>+ Add Property</span></button>
+          <button class="nav-item" data-sec="verification" type="button"><span>Verification</span></button>
+          <button class="nav-item" data-sec="messages" type="button"><span>Messages</span><span class="nav-count" id="cntMsg">0</span></button>
+          <button class="nav-item" data-sec="viewings" type="button"><span>Viewings</span><span class="nav-count" id="cntView">0</span></button>
+          <button class="nav-item" data-sec="applications" type="button"><span>Applications</span><span class="nav-count" id="cntApps">0</span></button>
+          <button class="nav-item" data-sec="analytics" type="button"><span>Analytics</span></button>
+        </nav>
+
+        <div class="top-actions">
+          <button class="icon-button" id="topNotifBtn" title="Notifications" type="button">♧<span class="dot" id="notifDot"></span></button>
+          <div class="top-profile"><img id="topAvatar" src="" alt=""><span id="topName"></span></div>
+          <button class="btn-sm" id="logoutBtn" type="button">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="landlord-wrap">
+      <div class="landlord-subbar">
+        <div class="breadcrumb"><span>Landlord Portal</span><span>/</span><strong id="crumbText">Dashboard</strong></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn-sm" data-sec="notifications" type="button">Notifications (<span id="cntNotif">0</span>)</button>
+          <button class="btn-sm" data-sec="profile" type="button">Business Profile</button>
+          <button class="btn-sm" data-sec="settings" type="button">Settings</button>
+        </div>
+      </div>
+
+      <div id="landlordMain"></div>
+
+      <footer class="footer">
+        <span>© 2026 RentLink ZW · Landlord &amp; Institutional Portfolio Portal</span>
+        <span>Publish · Verify · Connect Directly</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="landlordModal">
+    <div class="modal">
+      <button class="modal-close" id="landlordModalClose" type="button">×</button>
+      <div id="landlordModalBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/landlord.js"></script>
+</body>
+</html>
